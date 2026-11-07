@@ -2,7 +2,7 @@ package main
 
 import (
 	"context"
-	"encoding/json"
+	"encoding/json/v2"
 	"errors"
 	"net/http"
 	"net/http/httptest"
@@ -16,7 +16,7 @@ import (
 func TestTranslateMulti_Success(t *testing.T) {
 	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
-		_ = json.NewEncoder(w).Encode(map[string]any{
+		_ = json.MarshalWrite(w, map[string]any{
 			"data": map[string]any{
 				"translations": []map[string]string{
 					{"translatedText": "Сегодня %s"},
@@ -89,7 +89,7 @@ func TestTranslateMulti_Errors(t *testing.T) {
 	// 3. Empty response
 	tsEmpty := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
-		_ = json.NewEncoder(w).Encode(map[string]any{
+		_ = json.MarshalWrite(w, map[string]any{
 			"data": map[string]any{
 				"translations": []map[string]string{},
 			},
@@ -107,7 +107,7 @@ func TestTranslateMulti_Errors(t *testing.T) {
 	// 4. strconv.Atoi failure in reVarIndex (e.g. index overflows int)
 	tsOverflow := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
-		_ = json.NewEncoder(w).Encode(map[string]any{
+		_ = json.MarshalWrite(w, map[string]any{
 			"data": map[string]any{
 				"translations": []map[string]string{
 					{"translatedText": "overflow {9999999999999999999999999999999999999999999999999999999999999999}"},
