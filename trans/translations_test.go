@@ -120,3 +120,19 @@ func TestUnknownCommandFallbackPointsToMain(t *testing.T) {
 		}
 	}
 }
+
+// The wallet conflict reply is shown to a user whose payment was NOT credited:
+// it must exist in every locale the other wallet texts cover.
+func TestWalletPaymentNeedsCheckCoversEveryLocale(t *testing.T) {
+	vals := TRANS[WalletPaymentNeedsCheck]
+	for _, locale := range SupportedLocales {
+		if strings.TrimSpace(vals[locale]) == "" {
+			t.Errorf("%s has no %s text", locale, WalletPaymentNeedsCheck)
+		}
+	}
+	for locale := range TRANS[StarsBalance] {
+		if strings.TrimSpace(vals[locale]) == "" {
+			t.Errorf("%s is covered by StarsBalance but not by %s", locale, WalletPaymentNeedsCheck)
+		}
+	}
+}
