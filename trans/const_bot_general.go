@@ -15,6 +15,10 @@ const (
 	TopUpWithStarts = "TopUpWithStarts"
 	StarsBalance    = "StarsBalance"
 
+	// WalletPaymentNeedsCheck is the reply to a payment whose wallet settlement
+	// conflicted with an earlier one: not credited, never shown as a success.
+	WalletPaymentNeedsCheck = "WalletPaymentNeedsCheck"
+
 	StepNumberOfNumberOfSteps = "StepNumberOfNumberOfSteps"
 
 	AboutBotTitle          = "AboutBotTitle"
